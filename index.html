@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Força Nacional — Conexão Insana</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;500;700;900&display=swap" rel="stylesheet">
+
+<style>
+
+/* -------------------------------------- */
+/* FUNDO */
+/* -------------------------------------- */
+body{
+  margin:0;
+  font-family:Montserrat, sans-serif;
+  background:
+    linear-gradient(180deg, rgba(0,0,0,0.40), rgba(0,0,0,0.80)),
+    url('whatsapp-image-2019-05-31-at-3-40-41-pm.jpeg');
+  background-size:cover;
+  background-position:center;
+  color:white;
+  overflow-x:hidden;
+}
+
+/* -------------------------------------- */
+/* PARTÍCULAS */
+/* -------------------------------------- */
+.star{
+  position:fixed;
+  top:-20px;
+  width:3px;
+  height:3px;
+  background:#FFD000;
+  border-radius:50%;
+  opacity:0.8;
+  animation:fall linear infinite;
+}
+
+@keyframes fall{
+  0% {transform:translateY(-10px) translateX(0);}
+  100% {transform:translateY(120vh) translateX(20px);}
+}
+
+/* -------------------------------------- */
+/* HEADER */
+/* -------------------------------------- */
+header{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:16px 28px;
+  background:linear-gradient(90deg, #000000d0, #1a1a1ad0);
+  border-bottom:3px solid #FFD000;
+  text-shadow:0 0 8px black;
+}
+
+header .logo{
+  font-size:22px;
+  font-weight:900;
+  color:#FFD000;
+  letter-spacing:1px;
+  text-transform:uppercase;
+}
+
+header .badge{
+  font-size:14px;
+  padding:8px 14px;
+  border:2px solid #FFD000;
+  border-radius:10px;
+  background:rgba(255,208,0,0.15);
+  color:#FFD000;
+  font-weight:700;
+  text-shadow:0 0 5px black;
+}
+
+/* -------------------------------------- */
+/* CONTAINER */
+/* -------------------------------------- */
+.container{
+  max-width:1000px;
+  margin:40px auto;
+  padding:0 16px;
+}
+
+/* -------------------------------------- */
+/* TABS */
+/* -------------------------------------- */
+.tabs{
+  display:flex;
+  gap:12px;
+  flex-wrap:wrap;
+  justify-content:center;
+  margin-bottom:25px;
+}
+
+.tab-btn{
+  padding:12px 22px;
+  border-radius:10px;
+  font-weight:700;
+  cursor:pointer;
+  border:2px solid #FFD000;
+  background:rgba(0,0,0,0.55);
+  color:#FFD000;
+  backdrop-filter:blur(8px);
+  transition:0.25s;
+}
+
+.tab-btn:hover{
+  background:#FFD000;
+  color:black;
+  box-shadow:0 0 15px #FFD000;
+}
+
+.tab-active{
+  background:#FFD000;
+  color:black;
+  box-shadow:0 0 18px #FFD000;
+}
+
+/* -------------------------------------- */
+/* TAB CONTENT */
+/* -------------------------------------- */
+.tab-content{
+  display:none;
+  background:rgba(0,0,0,0.65);
+  padding:25px;
+  border-radius:14px;
+  border:2px solid #FFD00055;
+  box-shadow:0 0 25px rgba(0,0,0,0.7);
+  backdrop-filter:blur(10px);
+  animation:fade .4s ease;
+}
+
+@keyframes fade {
+  from {opacity:0; transform:translateY(10px);}
+  to   {opacity:1; transform:translateY(0);}
+}
+
+.tab-content.active{
+  display:block;
+}
+
+h2{
+  margin-top:0;
+  font-weight:900;
+  color:#FFD000;
+  text-shadow:0 0 6px #000;
+  border-left:6px solid #FFD000;
+  padding-left:10px;
+  font-size:24px;
+}
+
+.artigo{
+  background:rgba(255,208,0,0.12);
+  border-left:4px solid #FFD000;
+  padding:10px 14px;
+  margin-bottom:12px;
+  border-radius:8px;
+}
+
+/* -------------------------------------- */
+/* INPUTS / SELECT / TEXTAREA */
+/* -------------------------------------- */
+input, select, textarea{
+  width:100%;
+  padding:12px;
+  margin-top:10px;
+  background:rgba(255,255,255,0.07);
+  border:2px solid #FFD00066;
+  border-radius:10px;
+  color:white;
+}
+
+select {
+  background: rgba(0,0,0,0.85) !important;
+  color: #FFD000 !important;
+}
+
+select option {
+  background: rgba(0,0,0,0.90) !important;
+  color: #FFD000 !important;
+}
+
+button{
+  width:100%;
+  padding:14px;
+  margin-top:14px;
+  border-radius:10px;
+  border:none;
+  background:#FFD000;
+  color:black;
+  font-weight:900;
+  cursor:pointer;
+  box-shadow:0 0 12px #FFD000;
+}
+
+button:hover{
+  background:#ffe654;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">FORÇA NACIONAL — CONEXÃO INSANA</div>
+  <div class="badge">UNIDADE TÁTICA</div>
+</header>
+
+<div class="container">
+
+  <div class="tabs">
+    <div class="tab-btn tab-active" onclick="showTab('quem')">Quem Somos</div>
+    <div class="tab-btn" onclick="showTab('missao')">Missão</div>
+    <div class="tab-btn" onclick="showTab('hierarquia')">Hierarquia</div>
+    <div class="tab-btn" onclick="showTab('artigos')">Artigos da PM</div>
+    <div class="tab-btn" onclick="showTab('recrutamento')">Recrutamento</div>
+  </div>
+
+  <!-- ------------------ -->
+  <!-- QUEM SOMOS -->
+  <!-- ------------------ -->
+  <div id="quem" class="tab-content active">
+    <h2>Quem Somos</h2>
+    <p style="font-size:17px; line-height:1.7;">
+      A <b>Força Nacional</b> é uma unidade tática dedicada a manter a ordem, disciplina e 
+      profissionalismo dentro do servidor. Nossa tropa opera com comunicação limpa, protocolos 
+      reais e postura de força especial.
+      <br><br>
+      Atuamos com foco em:
+      <br>• Controle de áreas  
+      <br>• Operações integridas  
+      <br>• Patrulhamento tático  
+      <br>• Resposta rápida  
+      <br>• Missões especiais  
+    </p>
+  </div>
+
+  <!-- ------------------ -->
+  <!-- MISSÃO -->
+  <!-- ------------------ -->
+  <div id="missao" class="tab-content">
+    <h2>Missão</h2>
+    <p>
+      ✔ Proteger o servidor com disciplina<br>
+      ✔ Executar operações sérias e realistas<br>
+      ✔ Garantir ordem e segurança<br>
+      ✔ Elevar a qualidade do RP
+    </p>
+  </div>
+
+  <!-- ------------------ -->
+  <!-- HIERARQUIA -->
+  <!-- ------------------ -->
+  <div id="hierarquia" class="tab-content">
+    <h2>Hierarquia Completa</h2>
+    <p style="line-height:1.8;">
+      • Comandante Geral<br>
+      • Sub-Comandante<br>
+      • Coronel<br>
+      • Tenente-Coronel<br>
+      • Major<br>
+      • Capitão<br>
+      • 1º Tenente<br>
+      • 2º Tenente<br>
+      • Aspirante<br>
+      • 1º Sargento<br>
+      • 2º Sargento<br>
+      • 3º Sargento<br>
+      • Cabo<br>
+      • Soldado 1ª Classe<br>
+      • Soldado 2ª Classe<br>
+      • Recruta<br>
+    </p>
+  </div>
+
+  <!-- ------------------ -->
+  <!-- ARTIGOS -->
+  <!-- ------------------ -->
+  <div id="artigos" class="tab-content">
+    <h2>Artigos — Código Penal</h2>
+
+    <div class="artigo"><b>Art. 121 — Homicídio</b></div>
+    <div class="artigo"><b>Art. 171 — Estelionato</b></div>
+    <div class="artigo"><b>Art. 157 — Roubo</b></div>
+    <div class="artigo"><b>Art. 155 — Furto</b></div>
+    <div class="artigo"><b>Art. 180 — Receptação</b></div>
+    <div class="artigo"><b>Art. 147 — Ameaça</b></div>
+    <div class="artigo"><b>Art. 129 — Lesão Corporal</b></div>
+    <div class="artigo"><b>Art. 330 — Desobediência</b></div>
+    <div class="artigo"><b>Art. 331 — Desacato</b></div>
+    <div class="artigo"><b>Art. 291 — Tráfico de drogas</b></div>
+  </div>
+
+  <!-- ------------------ -->
+  <!-- RECRUTAMENTO -->
+  <!-- ------------------ -->
+  <div id="recrutamento" class="tab-content">
+    <h2>Recrutamento</h2>
+
+    <form id="recrutamentoForm">
+      <input id="nome" placeholder="Nome no jogo" required>
+      <input id="idade" type="number" min="16" placeholder="Idade" required>
+
+      <select id="cargo" required>
+        <option value="">Cargo desejado</option>
+        <option>Recruta</option>
+        <option>Soldado</option>
+        <option>Cabo</option>
+        <option>Sargento</option>
+        <option>Operações Especiais</option>
+      </select>
+
+      <textarea id="motivo" rows="4" placeholder="Por que quer entrar?" required></textarea>
+
+      <button type="submit">Enviar</button>
+    </form>
+
+  </div>
+
+</div>
+
+<script>
+function showTab(tab){
+  document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('tab-active'));
+  document.querySelectorAll('.tab-content').forEach(c=>c.classList.remove('active'));
+  
+  document.querySelector('[onclick="showTab(\''+tab+'\')"]').classList.add('tab-active');
+  document.getElementById(tab).classList.add('active');
+}
+
+/* PARTICULAS */
+for(let i=0;i<50;i++){
+  let s=document.createElement('div');
+  s.classList.add('star');
+  s.style.left=Math.random()*100+"vw";
+  s.style.animationDuration=(2+Math.random()*3)+"s";
+  s.style.opacity=0.3+Math.random()*0.7;
+  document.body.appendChild(s);
+}
+
+/* FORMULÁRIO — ENVIAR PRO DISCORD */
+document.getElementById("recrutamentoForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    const nome = document.getElementById("nome").value;
+    const idade = document.getElementById("idade").value;
+    const cargo = document.getElementById("cargo").value;
+    const motivo = document.getElementById("motivo").value;
+
+    const webhookURL = "https://discord.com/api/webhooks/1448129936656175124/x3uGuP7wkz9ecPBb_l_HTQtgdmCTK44hlpU-GCW7VX4wba6uh2zYwZasjqoJHQqwvkB5";
+
+    const mensagem = {
+        content: "**📩 NOVA CANDIDATURA RECEBIDA!**\n" +
+                 "👤 **Nome:** " + nome + "\n" +
+                 "🎂 **Idade:** " + idade + "\n" +
+                 "🎖️ **Cargo desejado:** " + cargo + "\n" +
+                 "📝 **Motivo:** " + motivo
+    };
+
+    fetch(webhookURL, {
+        method: "POST",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify(mensagem)
+    })
+    .then(response => {
+        alert("Candidatura enviada com sucesso!");
+        document.getElementById("recrutamentoForm").reset();
+    })
+    .catch(error => {
+        alert("Erro ao enviar! Veja o console.");
+        console.error("Erro:", error);
+    });
+});
+</script>
+
+</body>
+</html>
